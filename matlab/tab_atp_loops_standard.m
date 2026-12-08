@@ -1,7 +1,7 @@
 %TAB_ATP_LOOPS_STANDARD  SI Section S5.1, Table S6: standard free energies (25 degC) of the two
 %   phosphorylation-dephosphorylation loops of upper glucose metabolism, K' = exp(-dG0'/RT).
 %   Python twin: python/tab_atp_loops_standard.py
-P = jce_setup();
+P = project_setup();
 names = {'hexokinase', 'glucose-6-phosphatase', 'phosphofructokinase-1', 'fructose-1,6-bisphosphatase', 'ATP hydrolysis'};
 dG0 = [-16.7 -13.8 -14.2 -16.3 -30.5];
 K = exp(-dG0/P.RT25);

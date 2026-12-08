@@ -5,7 +5,7 @@ function fig_aco2
 %   (c) Haldane test on the raw data of Mansilla et al. (2023, Fig. 1); (d) one wrong constant, sealed.
 %   Model in aco2_model.m; raw data read by read_mansilla.m.  Writes output/matlab/figures/fig_aco2.pdf.
 %   Python twin: python/fig_aco2.py (its PDF is the one printed in the article)
-P = jce_setup(); M = aco2_model();
+P = project_setup(); M = aco2_model();
 cC = [31 78 121]/255; cA = [123 63 160]/255; cI = [27 158 119]/255; fwd = [42 120 214]/255; rev = [235 104 52]/255;
 k = M.kset(struct()); y0 = M.y0_sealed(); opts = odeset('RelTol', 1e-10, 'AbsTol', 1e-14);
 fig = figure('Visible', 'off', 'Units', 'inches', 'Position', [1 1 7.0 5.4]);

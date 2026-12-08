@@ -2,7 +2,7 @@
 %   own equilibrium point for [G6P]/[Glc] (cofactors absorbed).  (a) erythrocyte concentrations, 37 degC;
 %   (b) ATP, ADP and Pi at equilibrium.  Writes output/matlab/figures/fig_atp_targets.pdf.
 %   Python twin: python/fig_atp_targets.py (its PDF is the one printed in the SI)
-Pc = jce_setup(); RT37 = Pc.RT37;
+Pc = project_setup(); RT37 = Pc.RT37;
 Glc = 5.0e-3; G6P = 0.083e-3; ATP = 1.85e-3; ADP = 0.14e-3; Pi = 1.0e-3;          % M
 K_HK = exp(16.7/RT37); K_G6 = exp(13.8/RT37); K_ATP = exp(30.5/RT37); r = G6P/Glc;
 blue = [42 120 214]/255; orange = [235 104 52]/255;

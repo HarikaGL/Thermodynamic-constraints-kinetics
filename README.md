@@ -2,7 +2,7 @@
 
 **MATLAB and Python code for the article**
 
-> G. L. Harika, A. Singh and K. Sriram, *Detailed Balance, Wegscheider Loops and Haldane Relations: How Thermodynamics Constrains Rate Constants*, submitted to the *Journal of Chemical Education* (2026).
+> Code for the article by G. L. Harika, A. Singh and K. Sriram, *Detailed Balance, Wegscheider Loops and Haldane Relations: How Thermodynamics Constrains Rate Constants*.
 
 <p align="center">
   <img src="docs/overview.png" alt="One rule for every loop: detailed balance gives k_f/k_b = K for every step; a closed loop must have cycle ratio Gamma = 1 (Wegscheider); an enzyme's loop gives the Haldane relation; an ATP-driven cycle has Gamma = exp(-dG_ATP/RT), about 10^9." width="720">
@@ -116,7 +116,7 @@ Figures 1, 2, 4, 5, 7 and 8 of the article are schemes drawn in the LaTeX source
 
 | MATLAB | Python | Contents |
 |---|---|---|
-| `jce_setup.m`, `save_figure.m`, `read_mansilla.m` | `common.py` | constants (R, RT), paths, figure style and export, reading the aconitase data |
+| `project_setup.m`, `save_figure.m`, `read_mansilla.m` | `common.py` | constants (R, RT), paths, figure style and export, reading the aconitase data |
 | `bibi_rate.m` | `bibi_model.py` | random-order two-substrate enzyme |
 | `ck_model.m`, `ck_prod.m` | `ck_model.py` | creatine kinase constants of Morrison and James (1965), loops and routes |
 | `aco2_model.m` | `aco2_mechanism.py` | aconitase mechanism, rate constants and simulation |
@@ -204,7 +204,7 @@ Both runs are on the same MacBook Air (8 December 2026). \*About 8 s of the Pyth
 
 ## Citing, licence and contact
 
-If you use this code, please cite the article above; a DOI will be added on publication.
+If you use this code, please cite the article above. The full reference will be added here once it is published.
 
 The code is released under the MIT licence; see `LICENSE`.
 

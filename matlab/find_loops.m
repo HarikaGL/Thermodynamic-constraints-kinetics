@@ -2,7 +2,7 @@ function out = find_loops(N, species, reactions, varargin)
 %FIND_LOOPS  List every loop of a reaction network from its stoichiometric matrix.
 %
 %   Supporting Information for "Detailed Balance, Wegscheider Loops and Haldane Relations:
-%   How Thermodynamics Constrains Rate Constants" (J. Chem. Educ.), Section S2.
+%   How Thermodynamics Constrains Rate Constants", Section S2.
 %
 %   out = find_loops(N, species, reactions)
 %   out = find_loops(N, species, reactions, 'title', T, 'cofactors', C, 'fixed', F)

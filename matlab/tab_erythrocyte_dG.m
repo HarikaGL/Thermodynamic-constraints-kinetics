@@ -2,7 +2,7 @@
 %   concentrations of human erythrocytes (37 degC, 25 degC standard values), the cycle ratio of the
 %   hexokinase/glucose-6-phosphatase loop and the equilibrium point of each enzyme.
 %   dG = dG0' + RT ln Q, concentrations in M.  Python twin: python/tab_erythrocyte_dG.py
-P = jce_setup(); RT37 = P.RT37; RT25 = P.RT25;
+P = project_setup(); RT37 = P.RT37; RT25 = P.RT25;
 c = struct('Glc', 5.0, 'G6P', 0.083, 'F6P', 0.014, 'FBP', 0.031, 'ATP', 1.85, 'ADP', 0.14, 'Pi', 1.0);   % mM
 m = @(x) x*1e-3;                                                  % mM -> M
 dG = @(g0, Q) g0 + RT37*log(Q);

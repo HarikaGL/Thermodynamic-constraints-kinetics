@@ -1,7 +1,7 @@
 """common.py -- shared constants, paths and figure style for the Python scripts.
 
 Every script in this folder imports from here, so that the gas constant, the temperatures and the output
-folders are defined once. The MATLAB twin of this file is matlab/jce_setup.m.
+folders are defined once. The MATLAB twin of this file is matlab/project_setup.m.
 
 Paths
     DATA_DIR : ../data                  (raw data used by the scripts)

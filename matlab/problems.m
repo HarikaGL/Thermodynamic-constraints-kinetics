@@ -1,6 +1,6 @@
 %PROBLEMS  SI Section S1: numerical answers to Problems 1-10, in the order of the SI.
 %   RT = 2.479 kJ/mol at 25 degC and 2.579 kJ/mol at 37 degC (computed from R).  Python twin: python/problems.py
-P = jce_setup(); RT25 = P.RT25; RT37 = P.RT37;
+P = project_setup(); RT25 = P.RT25; RT37 = P.RT37;
 tri = @(k1, km1, k2, km2, k3, km3) [-(k1+km3) km1 k3; k1 -(km1+k2) km2; 1 1 1] \ [0; 0; 1];
 % P1: detailed balance or only global balance?
 k1 = 1; km1 = 2; k2 = 2; km2 = 1; k3 = 3; km3 = 1;

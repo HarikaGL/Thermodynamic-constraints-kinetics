@@ -1,6 +1,6 @@
-function P = jce_setup()
-%JCE_SETUP  Shared constants and paths for the MATLAB scripts (twin of python/common.py).
-%   P = jce_setup() returns a struct with
+function P = project_setup()
+%PROJECT_SETUP  Shared constants and paths for the MATLAB scripts (twin of python/common.py).
+%   P = project_setup() returns a struct with
 %     P.root, P.data, P.figdir   folders (figures go to ../output/matlab/figures)
 %     P.R, P.RT25, P.RT37        gas constant (kJ mol^-1 K^-1) and RT at 25 and 37 degC
 here = fileparts(mfilename('fullpath'));

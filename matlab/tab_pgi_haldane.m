@@ -2,7 +2,7 @@
 %   constants of the PGI example, one-way rates and Gamma = Keq[G6P]/[F6P], relaxation in a closed
 %   vessel, the effect of one inconsistent Michaelis constant, and the "safe form" of the rate law.
 %   Python twin: python/tab_pgi_haldane.py
-P = jce_setup(); RT25 = P.RT25;
+P = project_setup(); RT25 = P.RT25;
 fprintf('Keq from dG0 = +1.7 kJ/mol: %.3f (0.50 is used)\n', exp(-1.7/RT25));
 Keq = 0.50; k1 = 100; km1 = 200; k2 = 100; ET = 1e-3;          % mM^-1 s^-1, s^-1, s^-1, mM
 km2 = k1*k2/(km1*Keq);

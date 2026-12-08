@@ -6,7 +6,7 @@ function run_all
 %   MATLAB process (cputime, summed over all threads) are recorded per script.  Core-hours = total CPU time / 3600.
 %   Requires MATLAB R2020a or later (no toolboxes).  Python twin: python/run_all.py
 here = fileparts(mfilename('fullpath')); addpath(here);
-P = jce_setup(); out = fileparts(P.figdir);
+P = project_setup(); out = fileparts(P.figdir);
 logfile = fullfile(out, 'run_all_output.txt');
 fid = fopen(logfile, 'w'); cleanup = onCleanup(@() fclose(fid));
 say = @(varargin) emit(fid, sprintf(varargin{:}));

@@ -1,7 +1,7 @@
 """find_loops.py -- list every loop of a reaction network from its stoichiometric matrix.
 
 Supporting Information for "Detailed Balance, Wegscheider Loops and Haldane Relations:
-How Thermodynamics Constrains Rate Constants" (J. Chem. Educ.), Section S2.
+How Thermodynamics Constrains Rate Constants", Section S2.
 
 What it does
     A loop is a set of reaction multiples nu (one entry per reaction) with N @ nu = 0:

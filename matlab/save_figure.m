@@ -3,7 +3,7 @@ function save_figure(fig, name)
 %   Draws every plot with a full box (all four axis lines, 'box on'), forces the light theme (MATLAB R2025a+
 %   follows the desktop's dark mode otherwise) and a white background, then uses exportgraphics
 %   (MATLAB R2020a or later) with vector content.
-P = jce_setup();
+P = project_setup();
 try
     theme(fig, 'light');                      % R2025a and later; ignored in older releases
 catch

@@ -11,7 +11,7 @@ function haldane_aco2_data
 %   3. compares, without any fit, the measured rates at 3 uM cis-aconitate with the largest rate allowed;
 %   4. checks that substrate depletion within the 60 s assay cannot explain the discrepancy.
 %   Python twin: python/haldane_aco2_data.py
-P = jce_setup();
+P = project_setup();
 [sub, S_all, v_all] = read_mansilla(fullfile(P.data, 'mansilla2023_figure1.csv'));
 ET = 0.020e-3;                                                      % mM
 f = [0.909 0.029 0.062]; KCA = f(2)/f(1); KAI = f(3)/f(2);          % Krebs 1953: C : A : I at equilibrium
