@@ -1,9 +1,9 @@
-run_all.py  2026-12-08T23:17:13
-platform: Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39
-cpu: Intel(R) Xeon(R) Processor  (logical cores: 2)
-machine: x86_64
-memory: 8 GB
-python 3.13.18, numpy 2.5.3, scipy 1.18.1, matplotlib 3.11.2, sympy 1.14.0
+run_all.py  2026-12-08T23:40:54
+platform: macOS-26.6.2-arm64-arm-64bit-Mach-O
+cpu: Apple M4  (logical cores: 10)
+machine: arm64
+memory: 24 GB
+python 3.14.10, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, sympy 1.14.0
 
 ######## MAIN TEXT ########
 
@@ -531,28 +531,28 @@ wrote output/python/figures/fig_ck.pdf
 
 ######## RUN TIME ########
 script                    wall (s)   CPU (s)  status
-tab_rate_constants            0.09      0.08  ok
-tab_detailed_balance          0.08      0.08  ok
-fig_triangle                  1.38      1.22  ok
-tab_pgi_haldane               0.68      0.68  ok
-tab_erythrocyte_dG            0.41      0.41  ok
-tab_bibi                      0.41      0.41  ok
-fig_bibi                      0.82      0.81  ok
-haldane_aco2_data             0.65      0.65  ok
-aco2_mechanism                0.46      0.46  ok
-fig_aco2                      1.48      1.48  ok
-problems                      0.41      0.41  ok
-tab_loops_rank                0.35      0.35  ok
-loop_examples                 0.57      0.57  ok
-fig_king_altman               0.88      0.87  ok
-cycle_flux_check              0.63      0.63  ok
-tab_rapid_equilibrium         0.08      0.08  ok
-tab_atp_loops_standard        0.41      0.40  ok
-tab_substrate_cycle           0.35      0.35  ok
-fig_substrate_cycle           1.05      1.05  ok
-fig_pgi                       1.09      1.08  ok
-fig_atp_targets               0.97      0.97  ok
-tab_ck                        0.48      0.47  ok
-fig_ck                        0.95      0.95  ok
-total                        14.68     14.48
-wall-clock hours = 0.0041; core-hours (CPU time / 3600) = 0.0040; scripts with errors: 0
+tab_rate_constants            0.04      0.04  ok
+tab_detailed_balance          0.04      0.04  ok
+fig_triangle                  9.48      1.26  ok
+tab_pgi_haldane               0.45      0.40  ok
+tab_erythrocyte_dG            0.21      0.21  ok
+tab_bibi                      0.22      0.21  ok
+fig_bibi                      0.47      0.47  ok
+haldane_aco2_data             0.39      0.38  ok
+aco2_mechanism                0.32      0.31  ok
+fig_aco2                      0.90      0.88  ok
+problems                      0.22      0.21  ok
+tab_loops_rank                0.22      0.16  ok
+loop_examples                 0.32      0.31  ok
+fig_king_altman               0.57      0.53  ok
+cycle_flux_check              0.42      0.42  ok
+tab_rapid_equilibrium         0.04      0.04  ok
+tab_atp_loops_standard        0.22      0.22  ok
+tab_substrate_cycle           0.23      0.22  ok
+fig_substrate_cycle           0.64      0.64  ok
+fig_pgi                       0.69      0.69  ok
+fig_atp_targets               0.49      0.48  ok
+tab_ck                        0.22      0.21  ok
+fig_ck                        0.55      0.54  ok
+total                        17.34      8.87
+wall-clock hours = 0.0048; core-hours (CPU time / 3600) = 0.0025; scripts with errors: 0

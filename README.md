@@ -194,9 +194,9 @@ The code is light: all 23 scripts take well under a minute on a laptop.
 | Run | Hardware | Wall-clock time | CPU time |
 |---|---|---|---|
 | MATLAB R2026b | Apple M4, 10 cores, 24 GB | 29 s | 49 s |
-| Python 3.13 | 2-core Intel Xeon, 8 GB | 15 s | 14 s |
+| Python 3.14 | Apple M4, 10 cores, 24 GB | 17 s* | 9 s |
 
-`run_all` measures and prints these numbers on your own machine.
+Both runs are on the same MacBook Air (8 December 2026). \*About 8 s of the Python wall-clock time is matplotlib building its font cache on the first figure (`fig_triangle`); a second run is faster. `run_all` measures and prints these numbers on your own machine.
 
 ## Data
 
