@@ -1,0 +1,557 @@
+run_all.m  2026-12-08T23:17:43
+platform: MACA64
+cpu: Apple M4  (physical cores: 10)
+memory: 24 GB
+MATLAB 26.2 (R2026b)
+
+######## MAIN TEXT ########
+
+==================== tab_rate_constants ====================
+Step 1, catalyst factor 1: k1 = 2, k-1 = 1 s^-1, K1 = k1/k-1 = 2
+   start (pure A): v+ = k1[A] = 2.000, v- = k-1[B] = 0.000 mM/s
+   equilibrium: [A] = 0.111, [B] = 0.222 mM, [B]/[A] = 2.000; v+ = 0.222, v- = 0.222 mM/s
+Step 1, catalyst factor 2: k1 = 4, k-1 = 2 s^-1, K1 = k1/k-1 = 2
+   start (pure A): v+ = k1[A] = 4.000, v- = k-1[B] = 0.000 mM/s
+   equilibrium: [A] = 0.111, [B] = 0.222 mM, [B]/[A] = 2.000; v+ = 0.444, v- = 0.444 mM/s
+
+==================== tab_detailed_balance ====================
+Table: detailed balance vs Wegscheider (rates in s^-1 per unit total concentration)
+ k-3 = 6: fractions 0.111 0.222 0.667; Gamma = 1
+   A<->B 0.222 / 0.222   B<->C 0.667 / 0.667   C<->A 0.667 / 0.667   (net 0.000 0.000 0.000)
+   Sigma = 5 + 10 + 30 = 45 s^-2; [A],[B],[C] = 0.111 0.222 0.667 (King-Altman)
+   cycle balance: J+ = 0.133, J- = 0.133 (per unit total conc.); k1k2k3 = 6, k-1k-2k-3 = 6 s^-3
+   global balance of A: removed 0.889, formed 0.889
+   steps 1,2 balanced => [A]/[C] = 0.1667; step 3 needs [A]/[C] = K3 = 0.1667 -> step 3 balanced automatically
+ k-3 = 3: fractions 0.167 0.233 0.600; Gamma = 2
+   A<->B 0.333 / 0.233   B<->C 0.700 / 0.600   C<->A 0.600 / 0.500   (net 0.100 0.100 0.100)
+   Sigma = 5 + 7 + 18 = 30 s^-2; [A],[B],[C] = 0.167 0.233 0.600 (King-Altman)
+   cycle balance: J+ = 0.200, J- = 0.100 (per unit total conc.); k1k2k3 = 6, k-1k-2k-3 = 3 s^-3
+   global balance of A: removed 0.833, formed 0.833
+   steps 1,2 balanced => [A]/[C] = 0.1667; step 3 needs [A]/[C] = K3 = 0.3333 -> no state balances all three steps
+
+==================== fig_triangle ====================
+wrote output/matlab/figures/fig_triangle.pdf
+
+==================== tab_pgi_haldane ====================
+Keq from dG0 = +1.7 kJ/mol: 0.504 (0.50 is used)
+Table: k-2 = 100 mM^-1 s^-1, KmS = 3.0 mM, KmP = 3.0 mM, Vf = 0.10, Vr = 0.20 mM/s, Haldane check 0.50
+  [G6P] = 1, [F6P] = 0.0 mM: v = +0.0250 mM/s, v+ = 0.0250, v- = 0.0000, Gamma = Inf
+  [G6P] = 1, [F6P] = 0.5 mM: v = +0.0000 mM/s, v+ = 0.0222, v- = 0.0222, Gamma = 1
+  [G6P] = 1, [F6P] = 1.0 mM: v = -0.0200 mM/s, v+ = 0.0200, v- = 0.0400, Gamma = 0.5
+  KmP = 3.0 mM: implied Keq = 0.5000, closed vessel ends at G6P = 0.667, F6P = 0.333 mM (analytic F6P = 0.333)
+  KmP = 1.0 mM: implied Keq = 0.1667, closed vessel ends at G6P = 0.857, F6P = 0.143 mM (analytic F6P = 0.143)
+  loop of the wrong and a correct enzyme: Gamma = 0.333
+Safe form: Q = 0.30, Q/Keq = 0.60, dG = -1.27 kJ/mol, driving factor 1 - Q/Keq = 0.40
+  correct: v+ = 0.0233, v = +0.0093 mM/s
+  four-parameter form, KmP = 1.0: implied Keq = 0.167, v = -0.0163 mM/s
+  safe form, KmP = 1.0: v+ = 0.0204, v = +0.0082 mM/s (88% of correct)
+Initial rate at 1 mM G6P = 0.0250 mM/s (same for both KmP values)
+  KmP = 1.0 mM implies k-2 = 300 mM^-1 s^-1 and k1k2/(k-1k-2) = 0.1667; equilibrium G6P = 0.857, F6P = 0.143 mM
+
+==================== tab_erythrocyte_dG ====================
+Table: erythrocyte, 37 C
+  dG of ATP hydrolysis = -55.0 kJ/mol; Gamma = 1.8e+09 (ln Gamma = 21.3)
+  dG hexokinase = -33.9, glucose-6-phosphatase = -21.0 kJ/mol
+  dG phosphofructokinase-1 = -18.8, fructose-1,6-bisphosphatase = -36.2 kJ/mol
+  apparent K'_HK = 8.6e+03, K'_G6Pase = 2.1e+05, product = 1.8e+09
+Table: equilibrium points of the hexokinase/glucose-6-phosphatase loop, 37 C
+  K_ATP = 1.4e+05 M; cell [ATP]/([ADP][Pi]) = 1.3e+04 /M; equilibrium value 1/K_ATP = 7.3e-06 /M
+  HK stops at [G6P]/[Glc] = 8.6e+03; G6Pase stops at [G6P]/[Glc] = 4.7e-06; ratio of the two = 1.8e+09
+  actual [G6P]/[Glc] = 0.017 ([Glc]/[G6P] = 60.2)
+  dG_HK = RT ln(Q/K') = -33.9, dG_G6Pase = -21.0, sum = -55.0 kJ/mol (dG_ATP = -55.0)
+Box 1: one turn of the HK/G6Pase cycle, 37 C (25 C standard values)
+  standard K at 25 C: HK 843, G6Pase 262, ATP hydrolysis 2.2e+05 (product 2.2e+05)
+  HK:     Q = 0.00126, RT ln Q = -17.2, dG = -33.9 kJ/mol (reverse 33.9)
+  G6Pase: Q = 0.0602, RT ln Q = -7.2, dG = -21.0 kJ/mol
+  turn:   Q = 7.57e-05, RT ln Q = -24.5, dG = -55.0 kJ/mol; stops when Q = exp(30.5/RT) = 1.4e+05 M; Gamma = 1.8e+09
+
+==================== tab_bibi ====================
+K_eq = 60: from 100 uM A and B, equilibrium [A] = [B] = 11.4 uM, [P] = [Q] = 88.6 uM; dG0 = -10.1 kJ/mol (25 C)
+Random-order enzyme: states 7, steps 9, rank N = 6, independent loops = 3
+  Table 4 (rate constants): K = kf/kb
+    step 1: 10 +/- 1, 100 +/- 10, K = 0.1
+    step 2: 10 +/- 2, 20 +/- 4, K = 0.5
+    step 3: 5 +/- 0.5, 250 +/- 25, K = 0.02
+    step 4: 10 +/- 2.5, 10 +/- 3, K = 1
+    step 5: 100 +/- 10, 50 +/- 10, K = 2
+    step 6: 200 +/- 20, 10 +/- 1, K = 20
+    step 7: 300 +/- 30, 10 +/- 1, K = 30
+    step 8: 100 +/- 10, 10 +/- 1, K = 10
+    step 9: 600 +/- 60, 10 +/- 1, K = 60
+  empty routes: L1 = 2.500, L2 = 1.000
+  partial products: K1K2 = 0.050, K3K4 = 0.020 uM^-2, K5 = 2.0, K6K7 = 600, K8K9 = 600 uM^2
+  catalytic route A first, Q released first  [1 2 5 6 7]: Pi = 60.0, Pi/Keq = 1.00
+  catalytic route A first, P released first  [1 2 5 8 9]: Pi = 60.0, Pi/Keq = 1.00
+  catalytic route B first, Q released first  [3 4 5 6 7]: Pi = 24.0, Pi/Keq = 0.40
+  catalytic route B first, P released first  [3 4 5 8 9]: Pi = 24.0, Pi/Keq = 0.40
+  rates (s^-1) of reported constants: 55.61 20.02 14.36 
+  Table (repairs of L1): constant, new value, SD distance, L1, Pi/Keq of the four routes, rates at saturation / 10 uM / 10 uM + 50 uM Q
+    k1       10 ->      4 ( 6.0 SD)  L1 = 1.000  Pi/Keq = 0.40 0.40 0.40 0.40   rates = 55.47 15.09 9.99 
+    k-1     100 ->    250 (15.0 SD)  L1 = 1.000  Pi/Keq = 0.40 0.40 0.40 0.40   rates = 55.61 16.54 11.19 
+    k2       10 ->      4 ( 3.0 SD)  L1 = 1.000  Pi/Keq = 0.40 0.40 0.40 0.40   rates = 55.20 13.52 9.69 
+    k-2      20 ->     50 ( 7.5 SD)  L1 = 1.000  Pi/Keq = 0.40 0.40 0.40 0.40   rates = 55.51 17.80 12.66 
+    k3        5 ->   12.5 (15.0 SD)  L1 = 1.000  Pi/Keq = 1.00 1.00 1.00 1.00   rates = 55.68 22.09 16.42 
+    k-3     250 ->    100 ( 6.0 SD)  L1 = 1.000  Pi/Keq = 1.00 1.00 1.00 1.00   rates = 55.62 21.30 15.63 
+    k4       10 ->     25 ( 6.0 SD)  L1 = 1.000  Pi/Keq = 1.00 1.00 1.00 1.00   rates = 55.70 22.60 16.34 
+    k-4      10 ->      4 ( 2.0 SD)  L1 = 1.000  Pi/Keq = 1.00 1.00 1.00 1.00   rates = 55.64 20.63 14.87 
+
+==================== fig_bibi ====================
+fig_bibi: L1 = 2.500, L2 = 1.000
+wrote output/matlab/figures/fig_bibi.pdf
+
+==================== haldane_aco2_data ====================
+Citrate       kcat  10.2 s^-1  Km  946.2 uM  kcat/Km    10.7 +-   1.0 mM^-1 s^-1;  v/(ET S) at 200 uM = 6-11
+Isocitrate    kcat  14.1 s^-1  Km  100.2 uM  kcat/Km   140.4 +-  14.0 mM^-1 s^-1;  v/(ET S) at 20 uM = 111-126
+cis-Aconitate kcat  23.8 s^-1  Km    7.9 uM  kcat/Km  3025.5 +- 266.1 mM^-1 s^-1;  v/(ET S) at 3 uM = 1401-2001
+
+Haldane (detailed balance per pair): k_AC = 336.7, k_AI = 300.2; required k_AC + k_AI = 637 +- 44
+measured (fit) 3026 +- 266 -> ratio 4.75
+published constants: required k_AC + k_AI = 635 +- 28; measured 3000 +- 200 -> ratio 4.7
+model-free: at 3 uM cis-aconitate the measured rates 0.084-0.120 uM/s exceed the largest rate Haldane allows, 0.038 uM/s, by 2.2-3.1x
+
+substrate depletion within the 60 s assay window (largest change of free A, set by the fast partial equilibria):
+  Citrate        200 uM: free A can change by at most 6.18 uM (dA240 = 0.0223); at the measured rate this takes 141-260 s
+  Isocitrate      20 uM: free A can change by at most 6.37 uM (dA240 = 0.0229); at the measured rate this takes 127-144 s
+  cis-Aconitate    3 uM: free A can change by at most 2.91 uM (dA240 = 0.0105); at the measured rate this takes 24-35 s
+
+==================== aco2_mechanism ====================
+=== 1. Haldane test of the measured specificity constants (Mansilla 2023) against Krebs 1953 ===
+   k_AC = 335.39, k_AI = 299.31, required k_AC + k_AI = 634.70, measured 3000 -> ratio 4.73
+
+=== 2. Consistent set (cis-aconitate kcat/Km set to the required value) ===
+   step 1: kf = 273, kb = 304, K = 0.898
+   step 2: kf = 77.6, kb = 899, K = 0.08631
+   step 3: kf = 76.4, kb = 6.902, K = 11.07
+   step 4: kf = 71.1, kb = 82.5, K = 0.8618
+   step 5: kf = 31, kb = 336.1, K = 0.09224
+   step 6: kf = 135, kb = 328, K = 0.4116
+   step 7: kf = 32.2, kb = 866, K = 0.03718
+   C: kcat 10.22 s^-1, kcat/Km 10.7 mM^-1 s^-1, Km 955.5 uM
+   A: kcat 23.83 s^-1, kcat/Km 634.6 mM^-1 s^-1, Km 37.5 uM
+   I: kcat 14.11 s^-1, kcat/Km 140.0 mM^-1 s^-1, Km 100.8 uM
+   Wegscheider, empty route (-6, 3, 7): K3 K7 / K6 = 1.000000
+   Haldane C->A (1,2,6) = 0.03190; A->I (-7,4,5) = 2.1379; C->I (1,2,3,4,5) = 0.06821; metabolites K_CA K_AI K_IC = 1.000000
+
+=== 3. Sealed flask, 500 uM citrate, 10 uM enzyme ===
+   free C A I (uM): 449.62 14.34 30.67; fractions 0.9090 0.0290 0.0620
+   enzyme forms E EC EAc EAi EI (uM): 4.636 1.872 0.162 1.789 1.541
+   one-way forward (uM/s): 569.09 145.27 12.34 127.17 47.79 21.81 57.59
+   one-way reverse (uM/s): 569.09 145.27 12.34 127.17 47.79 21.81 57.59
+   conservation: E_T = 10.0000 uM; S_T = 500.0000 uM
+   detailed balance check, step 1: [E.C]/([E][C]) = 0.8980 mM^-1 = K1 = 0.8980
+   all 8 species: rank 6 -> loops 1 (empty route), conservation relations 2 (E_T, S_T)
+   enzyme forms only: rank 4 -> loops 3, conservation relations 1 (E_T)
+
+=== 4. Open circuit, IDH active (k_IDH = 0.2 s^-1) ===
+   C A I (uM): 427.77 11.78 20.72; [I]/[C] = 0.0484, [A]/[C] = 0.0275, dG(C->I) = -0.848 kJ/mol
+   net step fluxes (uM/s): 4.144 4.144 1.816 4.144 4.144 2.328 -2.328
+   flip (step 3) 1.816; free cis-aconitate released (6) 2.328 and rebound (-7) 2.328
+   IDH 4.144, export 0.856; one-way ratio around the empty route = 1.000000
+
+=== 4. Open circuit, IDH inhibited 90% (k_IDH = 0.02 s^-1) ===
+   C A I (uM): 1543.13 47.12 95.69; [I]/[C] = 0.0620, [A]/[C] = 0.0305, dG(C->I) = -0.236 kJ/mol
+   net step fluxes (uM/s): 1.914 1.914 0.839 1.914 1.914 1.075 -1.075
+   flip (step 3) 0.839; free cis-aconitate released (6) 1.075 and rebound (-7) 1.075
+   IDH 1.914, export 3.086; one-way ratio around the empty route = 1.000000
+
+=== 5. Wrong constant: Kd(A) 5x tighter in BOTH orientations (km6, km7 x5) ===
+   Wegscheider (empty route) = 1.000; Haldane C->A = 0.00638 (target 0.03190), A->I = 10.690 (target 2.138); C->A via flip (1,2,3,7) = 0.00638
+   cis-aconitate kcat/Km now 3173.0 mM^-1 s^-1
+   sealed: free fractions 0.9306 0.0059 0.0635; net step fluxes (uM/s) 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+   open circuit (IDH active): C->I flux 4.144 uM/s, change +0%
+
+=== 5. Wrong constant: Kd(A) 5x tighter in the citrate orientation only (km6 x5) ===
+   Wegscheider (empty route) = 5.000; Haldane C->A = 0.00638 (target 0.03190), A->I = 2.138 (target 2.138); C->A via flip (1,2,3,7) = 0.03190
+   cis-aconitate kcat/Km now 1693.7 mM^-1 s^-1
+   sealed: free fractions 0.9656 0.0083 0.0262; net step fluxes (uM/s) 0.000 0.000 9.646 0.000 0.000 -9.646 9.646
+   open circuit (IDH active): C->I flux 3.350 uM/s, change -19%
+
+==================== fig_aco2 ====================
+fig_aco2: open-circuit net step fluxes (uM/s) 4.14 4.14 1.82 4.14 4.14 2.33 -2.33; required kcat/Km 634.7
+wrote output/matlab/figures/fig_aco2.pdf
+
+######## SUPPORTING INFORMATION ########
+
+==================== problems ====================
+P1: fractions 0.560 0.200 0.240; removal of A 1.120, formation 1.120
+    A<->B 0.560 / 0.400, B<->C 0.400 / 0.240, C<->A 0.720 / 0.560; J = 0.160; Gamma = 3
+P2: k-3 = 12 s^-1; equilibrium fractions 0.111 0.222 0.667
+P3: 5 reactions, rank 3 -> 2 independent loops; K5 = 6, K4 = 0.042; outer loop K1K2K3K4 = 1
+P4: D_A = 14, D_B = 5, D_C = 6, D = 25; J+ = 0.240, J- = 0.080, J = 0.160, J+/J- = 3
+P5: k1k2/(k-1k-2) = 0.500 = Vf KmP/(Vr KmS) = 0.500
+P6: Keq = 4.63; Vr = Vf KmP/(Keq KmS) = 108 uM/s
+P7: K1 = 0.5, K2 = 1, K3 = 0.25 uM^-1; 5 - 4 + 1 = 2 loops; Wegscheider: K4 = 2 uM^-1, k-4 = 5 s^-1; Haldane: K5 = 200 uM, k-5 = 0.25 uM^-1 s^-1
+    with k-4 = 10: empty route K1K2/(K3K4) = 2; Keq via EA = 100, via EB = 50 uM^-1
+P8: Q = 0.0003 M; dG = -51.4 kJ/mol; ln Gamma = 19.9; Gamma = 4.6e+08
+P9: loop product 3.25e3 x 5.6e6 = 1.8e+10, required 1.8e+09; textbook K'_PFK = 3.25e+03, K'_FBPase = 5.6e+05
+P10: HK stops at 6.5e+03, G6Pase stops at 1.4e-05, cell 0.025; dG_HK = -32.2, dG_G6Pase = -19.3, sum = -51.4, dG_ATP = -51.4 kJ/mol; Gamma = 4.6e+08
+
+==================== tab_loops_rank ====================
+Table S2: rank and independent loops
+  chain A <-> B <-> C            3 x 2  rank 2  loops 0  conservation relations 1
+  triangle                       3 x 3  rank 2  loops 1  conservation relations 1   loop basis: [1 1 1]
+  square with a diagonal         4 x 5  rank 3  loops 2  conservation relations 1   loop basis: [1 1 1 1 0;-1 -1 0 0 1]
+  aconitase, enzyme forms only   5 x 7  rank 4  loops 3  conservation relations 1   loop basis: [1 1 1 1 1 0 0;1 1 0 0 0 1 0;1 1 1 0 0 0 1]
+  aconitase, all species         8 x 7  rank 6  loops 1  conservation relations 2   loop basis: [0 0 1 0 0 -1 1]
+
+Table S1: loops of the square with a diagonal (columns r1..r5)
+  [1 1 0 0 -1]   N*nu = [0 0 0 0]
+  [0 0 1 1 1]   N*nu = [0 0 0 0]
+  [1 1 1 1 0]   N*nu = [0 0 0 0]
+  outer loop = loop 1 + loop 2: 1
+
+==================== loop_examples ====================
+==============================================================================
+1. Triangle A <-> B <-> C <-> A (main text, Section 2)
+species (3): A, B, C
+reactions (3): r1, r2, r3
+rank(N) = 2  ->  independent null vectors = 3 - 2 = 1
+elementary null vectors found: 1  (1 loop(s), 0 pathway(s))
+  L1   nu = [1, 1, 1]   [closed loop, independent]
+        route: r1 + r2 + r3
+        Wegscheider: K_r1 K_r2 K_r3 = 1
+==============================================================================
+2. Chain A <-> B <-> C (main text, Figure 2a)
+species (3): A, B, C
+reactions (2): r1, r2
+rank(N) = 2  ->  independent null vectors = 2 - 2 = 0
+elementary null vectors found: 0  (0 loop(s), 0 pathway(s))
+  none: the network has no loop, so there is no Wegscheider condition
+==============================================================================
+3. Square with a diagonal (main text, Figure 2c; SI Section S2(e), Problem 3)
+species (4): A, B, C, D
+reactions (5): r1, r2, r3, r4, r5
+rank(N) = 3  ->  independent null vectors = 5 - 3 = 2
+elementary null vectors found: 3  (3 loop(s), 0 pathway(s))
+  L1   nu = [1, 1, 0, 0, -1]   [closed loop, independent]
+        route: r1 + r2 - r5
+        Wegscheider: K_r1 K_r2 = K_r5
+  L2   nu = [0, 0, 1, 1, 1]   [closed loop, independent]
+        route: r3 + r4 + r5
+        Wegscheider: K_r3 K_r4 K_r5 = 1
+  L3   nu = [1, 1, 1, 1, 0]   [closed loop, dependent]
+        route: r1 + r2 + r3 + r4
+        Wegscheider: K_r1 K_r2 K_r3 K_r4 = 1
+  L3 = 1*L1 + 1*L2   (dependent)
+==============================================================================
+4. Reversible Michaelis-Menten enzyme and the overall reaction: the loop is the Haldane relation (main text, Section 3)
+species (4): E, S, ES, P
+reactions (3): bind, cat, overall
+rank(N) = 2  ->  independent null vectors = 3 - 2 = 1
+elementary null vectors found: 1  (1 loop(s), 0 pathway(s))
+  L1   nu = [1, 1, -1]   [closed loop, independent]
+        route: bind + cat - overall
+        Wegscheider: K_bind K_cat = K_overall
+==============================================================================
+5. Random-order enzyme A + B = P + Q, A-Q absorbed (main text, Section 5.1)
+species (11): E, A, EA, B, EAB, EB, EPQ, EP, Q, P, EQ
+cofactors absorbed into apparent constants: A, B, P, Q
+reactions (9): s1, s2, s3, s4, s5, s6, s7, s8, s9
+rank(rows used) = 6  ->  independent null vectors = 9 - 6 = 3
+elementary null vectors found: 6  (6 loop(s), 0 pathway(s))
+  L1   nu = [1, 1, -1, -1, 0, 0, 0, 0, 0]   [closed loop, independent]
+        route: s1 + s2 - s3 - s4
+        Wegscheider: K'_s1 K'_s2 = K'_s3 K'_s4
+  L2   nu = [0, 0, 0, 0, 0, 1, 1, -1, -1]   [closed loop, independent]
+        route: s6 + s7 - s8 - s9
+        Wegscheider: K'_s6 K'_s7 = K'_s8 K'_s9
+  L3   nu = [1, 1, 0, 0, 1, 1, 1, 0, 0]   [driven loop, independent]
+        route: s1 + s2 + s5 + s6 + s7
+        net exchange: A + B -> P + Q
+        condition: K'_s1 K'_s2 K'_s5 K'_s6 K'_s7 = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L4   nu = [1, 1, 0, 0, 1, 0, 0, 1, 1]   [driven loop, dependent]
+        route: s1 + s2 + s5 + s8 + s9
+        net exchange: A + B -> P + Q
+        condition: K'_s1 K'_s2 K'_s5 K'_s8 K'_s9 = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L5   nu = [0, 0, 1, 1, 1, 1, 1, 0, 0]   [driven loop, dependent]
+        route: s3 + s4 + s5 + s6 + s7
+        net exchange: A + B -> P + Q
+        condition: K'_s3 K'_s4 K'_s5 K'_s6 K'_s7 = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L6   nu = [0, 0, 1, 1, 1, 0, 0, 1, 1]   [driven loop, dependent]
+        route: s3 + s4 + s5 + s8 + s9
+        net exchange: A + B -> P + Q
+        condition: K'_s3 K'_s4 K'_s5 K'_s8 K'_s9 = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L4 = -1*L2 + 1*L3   (dependent)
+  L5 = -1*L1 + 1*L3   (dependent)
+  L6 = -1*L1 - 1*L2 + 1*L3   (dependent)
+Pi+/Pi- around the empty routes with the reported constants of main text Table 4 (1 = consistent):
+  L1   2.500
+  L2   1.000
+==============================================================================
+6. Creatine kinase with two dead-end complexes, A-Q absorbed (SI Section S7.3)
+species (13): E, A, EA, B, EAB, EB, EPQ, EP, Q, P, EQ, EAP, EBQ
+cofactors absorbed into apparent constants: A, B, P, Q
+reactions (13): s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13
+rank(rows used) = 8  ->  independent null vectors = 13 - 8 = 5
+elementary null vectors found: 25  (25 loop(s), 0 pathway(s))
+  L1   nu = [1, 1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0]   [closed loop, independent]
+        route: s1 + s2 - s3 - s4
+        Wegscheider: K'_s1 K'_s2 = K'_s3 K'_s4
+  L2   nu = [1, 0, 0, 0, 0, 0, 1, 0, 0, 1, -1, 0, 0]   [closed loop, independent]
+        route: s1 + s7 + s10 - s11
+        Wegscheider: K'_s1 K'_s7 K'_s10 = K'_s11
+  L3   nu = [0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 1]   [closed loop, independent]
+        route: s3 + s9 - s12 + s13
+        Wegscheider: K'_s3 K'_s9 K'_s13 = K'_s12
+  L4   nu = [0, 0, 0, 0, 0, 1, 1, -1, -1, 0, 0, 0, 0]   [closed loop, independent]
+        route: s6 + s7 - s8 - s9
+        Wegscheider: K'_s6 K'_s7 = K'_s8 K'_s9
+  L5   nu = [1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0]   [driven loop, independent]
+        route: s1 + s2 + s5 + s6 + s7
+        net exchange: A + B -> P + Q
+        condition: K'_s1 K'_s2 K'_s5 K'_s6 K'_s7 = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L6   nu = [1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0]   [driven loop, dependent]
+        route: s1 + s2 + s5 + s8 + s9
+        net exchange: A + B -> P + Q
+        condition: K'_s1 K'_s2 K'_s5 K'_s8 K'_s9 = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L7   nu = [0, 1, 0, 0, 1, 1, 0, 0, 0, -1, 1, 0, 0]   [driven loop, dependent]
+        route: s2 + s5 + s6 - s10 + s11
+        net exchange: A + B -> P + Q
+        condition: (K'_s2 K'_s5 K'_s6 K'_s11)/(K'_s10) = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L8   nu = [0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]   [driven loop, dependent]
+        route: s3 + s4 + s5 + s6 + s7
+        net exchange: A + B -> P + Q
+        condition: K'_s3 K'_s4 K'_s5 K'_s6 K'_s7 = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L9   nu = [0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0]   [driven loop, dependent]
+        route: s3 + s4 + s5 + s8 + s9
+        net exchange: A + B -> P + Q
+        condition: K'_s3 K'_s4 K'_s5 K'_s8 K'_s9 = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L10  nu = [0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1, -1]   [driven loop, dependent]
+        route: s4 + s5 + s8 + s12 - s13
+        net exchange: A + B -> P + Q
+        condition: (K'_s4 K'_s5 K'_s8 K'_s12)/(K'_s13) = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L11  nu = [1, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, -1, 1]   [closed loop, dependent]
+        route: s1 + s2 - s4 + s9 - s12 + s13
+        Wegscheider: K'_s1 K'_s2 K'_s9 K'_s13 = K'_s4 K'_s12
+  L12  nu = [1, 0, 0, 0, 0, -1, 0, 1, 1, 1, -1, 0, 0]   [closed loop, dependent]
+        route: s1 - s6 + s8 + s9 + s10 - s11
+        Wegscheider: K'_s1 K'_s8 K'_s9 K'_s10 = K'_s6 K'_s11
+  L13  nu = [0, 1, -1, -1, 0, 0, -1, 0, 0, -1, 1, 0, 0]   [closed loop, dependent]
+        route: s2 - s3 - s4 - s7 - s10 + s11
+        Wegscheider: K'_s2 K'_s11 = K'_s3 K'_s4 K'_s7 K'_s10
+  L14  nu = [0, 0, 1, 0, 0, 1, 1, -1, 0, 0, 0, -1, 1]   [closed loop, dependent]
+        route: s3 + s6 + s7 - s8 - s12 + s13
+        Wegscheider: K'_s3 K'_s6 K'_s7 K'_s13 = K'_s8 K'_s12
+  L15  nu = [1, 1, -1, 0, 1, 0, 0, 1, 0, 0, 0, 1, -1]   [driven loop, dependent]
+        route: s1 + s2 - s3 + s5 + s8 + s12 - s13
+        net exchange: A + B -> P + Q
+        condition: (K'_s1 K'_s2 K'_s5 K'_s8 K'_s12)/(K'_s3 K'_s13) = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L16  nu = [1, 0, -1, -1, -1, -1, 0, 0, 0, 1, -1, 0, 0]   [driven loop, dependent]
+        route: s1 - s3 - s4 - s5 - s6 + s10 - s11
+        net exchange: P + Q -> A + B
+        condition: (K'_s1 K'_s10)/(K'_s3 K'_s4 K'_s5 K'_s6 K'_s11) = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L17  nu = [0, 1, 0, 0, 1, 0, -1, 1, 1, -1, 1, 0, 0]   [driven loop, dependent]
+        route: s2 + s5 - s7 + s8 + s9 - s10 + s11
+        net exchange: A + B -> P + Q
+        condition: (K'_s2 K'_s5 K'_s8 K'_s9 K'_s11)/(K'_s7 K'_s10) = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L18  nu = [0, 0, 0, 1, 1, 1, 1, 0, -1, 0, 0, 1, -1]   [driven loop, dependent]
+        route: s4 + s5 + s6 + s7 - s9 + s12 - s13
+        net exchange: A + B -> P + Q
+        condition: (K'_s4 K'_s5 K'_s6 K'_s7 K'_s12)/(K'_s9 K'_s13) = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L19  nu = [1, 1, 0, -1, 0, 1, 1, -1, 0, 0, 0, -1, 1]   [closed loop, dependent]
+        route: s1 + s2 - s4 + s6 + s7 - s8 - s12 + s13
+        Wegscheider: K'_s1 K'_s2 K'_s6 K'_s7 K'_s13 = K'_s4 K'_s8 K'_s12
+  L20  nu = [1, 0, -1, 0, 0, -1, 0, 1, 0, 1, -1, 1, -1]   [closed loop, dependent]
+        route: s1 - s3 - s6 + s8 + s10 - s11 + s12 - s13
+        Wegscheider: K'_s1 K'_s8 K'_s10 K'_s12 = K'_s3 K'_s6 K'_s11 K'_s13
+  L21  nu = [0, 1, -1, -1, 0, 1, 0, -1, -1, -1, 1, 0, 0]   [closed loop, dependent]
+        route: s2 - s3 - s4 + s6 - s8 - s9 - s10 + s11
+        Wegscheider: K'_s2 K'_s6 K'_s11 = K'_s3 K'_s4 K'_s8 K'_s9 K'_s10
+  L22  nu = [0, 1, 0, -1, 0, 1, 0, -1, 0, -1, 1, -1, 1]   [closed loop, dependent]
+        route: s2 - s4 + s6 - s8 - s10 + s11 - s12 + s13
+        Wegscheider: K'_s2 K'_s6 K'_s11 K'_s13 = K'_s4 K'_s8 K'_s10 K'_s12
+  L23  nu = [0, 1, 0, -1, 0, 0, -1, 0, 1, -1, 1, -1, 1]   [closed loop, dependent]
+        route: s2 - s4 - s7 + s9 - s10 + s11 - s12 + s13
+        Wegscheider: K'_s2 K'_s9 K'_s11 K'_s13 = K'_s4 K'_s7 K'_s10 K'_s12
+  L24  nu = [1, 0, 0, -1, -1, -1, 0, 0, 1, 1, -1, -1, 1]   [driven loop, dependent]
+        route: s1 - s4 - s5 - s6 + s9 + s10 - s11 - s12 + s13
+        net exchange: P + Q -> A + B
+        condition: (K'_s1 K'_s9 K'_s10 K'_s13)/(K'_s4 K'_s5 K'_s6 K'_s11 K'_s12) = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L25  nu = [0, 1, -1, 0, 1, 0, -1, 1, 0, -1, 1, 1, -1]   [driven loop, dependent]
+        route: s2 - s3 + s5 - s7 + s8 - s10 + s11 + s12 - s13
+        net exchange: A + B -> P + Q
+        condition: (K'_s2 K'_s5 K'_s8 K'_s11 K'_s12)/(K'_s3 K'_s7 K'_s10 K'_s13) = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L6 = -1*L4 + 1*L5   (dependent)
+  L7 = -1*L2 + 1*L5   (dependent)
+  L8 = -1*L1 + 1*L5   (dependent)
+  L9 = -1*L1 - 1*L4 + 1*L5   (dependent)
+  L10 = -1*L1 - 1*L3 - 1*L4 + 1*L5   (dependent)
+  L11 = 1*L1 + 1*L3   (dependent)
+  L12 = 1*L2 - 1*L4   (dependent)
+  L13 = 1*L1 - 1*L2   (dependent)
+  L14 = 1*L3 + 1*L4   (dependent)
+  L15 = -1*L3 - 1*L4 + 1*L5   (dependent)
+  L16 = 1*L1 + 1*L2 - 1*L5   (dependent)
+  L17 = -1*L2 - 1*L4 + 1*L5   (dependent)
+  L18 = -1*L1 - 1*L3 + 1*L5   (dependent)
+  L19 = 1*L1 + 1*L3 + 1*L4   (dependent)
+  L20 = 1*L2 - 1*L3 - 1*L4   (dependent)
+  L21 = 1*L1 - 1*L2 + 1*L4   (dependent)
+  L22 = 1*L1 - 1*L2 + 1*L3 + 1*L4   (dependent)
+  L23 = 1*L1 - 1*L2 + 1*L3   (dependent)
+  L24 = 1*L1 + 1*L2 + 1*L3 - 1*L5   (dependent)
+  L25 = -1*L2 - 1*L3 - 1*L4 + 1*L5   (dependent)
+==============================================================================
+7. Aconitase, C, A and I absorbed (main text, Section 5.2, Figure 8)
+species (8): E, C, EC, EAc, EAi, EI, I, A
+cofactors absorbed into apparent constants: C, A, I
+reactions (7): R1, R2, R3, R4, R5, R6, R7
+rank(rows used) = 4  ->  independent null vectors = 7 - 4 = 3
+elementary null vectors found: 6  (6 loop(s), 0 pathway(s))
+  L1   nu = [1, 1, 0, 0, 0, 1, 0]   [driven loop, independent]
+        route: R1 + R2 + R6
+        net exchange: C -> A
+        condition: K'_R1 K'_R2 K'_R6 = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L2   nu = [0, 0, 1, 0, 0, -1, 1]   [closed loop, independent]
+        route: R3 - R6 + R7
+        Wegscheider: K'_R3 K'_R7 = K'_R6
+  L3   nu = [0, 0, 0, 1, 1, 0, -1]   [driven loop, independent]
+        route: R4 + R5 - R7
+        net exchange: A -> I
+        condition: (K'_R4 K'_R5)/(K'_R7) = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L4   nu = [1, 1, 1, 0, 0, 0, 1]   [driven loop, dependent]
+        route: R1 + R2 + R3 + R7
+        net exchange: C -> A
+        condition: K'_R1 K'_R2 K'_R3 K'_R7 = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L5   nu = [0, 0, 1, 1, 1, -1, 0]   [driven loop, dependent]
+        route: R3 + R4 + R5 - R6
+        net exchange: A -> I
+        condition: (K'_R3 K'_R4 K'_R5)/(K'_R6) = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L6   nu = [1, 1, 1, 1, 1, 0, 0]   [driven loop, dependent]
+        route: R1 + R2 + R3 + R4 + R5
+        net exchange: C -> I
+        condition: K'_R1 K'_R2 K'_R3 K'_R4 K'_R5 = K'(net exchange) (Haldane relation of a catalytic route; Gamma of an ATP-driven loop)
+  L4 = 1*L1 + 1*L2   (dependent)
+  L5 = 1*L2 + 1*L3   (dependent)
+  L6 = 1*L1 + 1*L2 + 1*L3   (dependent)
+
+==================== fig_king_altman ====================
+Directed spanning trees (columns T1 = {A-B, B-C}, T2 = {B-C, C-A}, T3 = {C-A, A-B}):
+  towards A:  k-2 k-1  +  k2 k3   +  k-1 k3   = D_A
+  towards B:  k1 k-2   +  k-3 k-2 +  k3 k1    = D_B
+  towards C:  k1 k2    +  k2 k-3  +  k-1 k-3  = D_C
+
+Table column: consistent (k-3 = 6)
+  D_A = 1 + 3 + 1 = 5 s^-2   (matrix-tree: 5)
+  D_B = 2 + 6 + 2 = 10 s^-2   (matrix-tree: 10)
+  D_C = 6 + 18 + 6 = 30 s^-2   (matrix-tree: 30)
+  D = 45 s^-2; fractions D_X/D = 0.111 0.222 0.667 (ODE steady state 0.111 0.222 0.667)
+  J+ = 6/45 = 0.133 s^-1, J- = 6/45 = 0.133 s^-1, J = 0.000 s^-1 (k1[A] - k-1[B] = 0.000)
+  algebra check: k1*D_A - k-1*D_B = 0 = k1k2k3 - k-1k-2k-3 = 0
+
+Table column: inconsistent (k-3 = 3)
+  D_A = 1 + 3 + 1 = 5 s^-2   (matrix-tree: 5)
+  D_B = 2 + 3 + 2 = 7 s^-2   (matrix-tree: 7)
+  D_C = 6 + 9 + 3 = 18 s^-2   (matrix-tree: 18)
+  D = 30 s^-2; fractions D_X/D = 0.167 0.233 0.600 (ODE steady state 0.167 0.233 0.600)
+  J+ = 6/30 = 0.200 s^-1, J- = 3/30 = 0.100 s^-1, J = 0.100 s^-1 (k1[A] - k-1[B] = 0.100)
+  algebra check: k1*D_A - k-1*D_B = 3 = k1k2k3 - k-1k-2k-3 = 3
+wrote output/matlab/figures/fig_king_altman.pdf
+
+==================== cycle_flux_check ====================
+consistent (k-3 = 6 s^-1): D = 45 s^-2
+  King-Altman  J+ = 0.1333  J- = 0.1333 s^-1
+  excursions   J+ = k1[A]qB = 0.1333  J- = k-3[A]rC = 0.1333 s^-1  (qB = 0.600, rC = 0.200)
+  simulation   J+ = 0.1336  J- = 0.1323 s^-1  (one molecule, 2e5 s, seed 1)
+inconsistent (k-3 = 3 s^-1): D = 30 s^-2
+  King-Altman  J+ = 0.2000  J- = 0.1000 s^-1
+  excursions   J+ = k1[A]qB = 0.2000  J- = k-3[A]rC = 0.1000 s^-1  (qB = 0.600, rC = 0.200)
+  simulation   J+ = 0.2002  J- = 0.1000 s^-1  (one molecule, 2e5 s, seed 1)
+
+==================== tab_rapid_equilibrium ====================
+Table: steady state (SS) versus rapid equilibrium (RE)
+  fast binding: k-2 = 200 s^-1
+    SS: Vf = 0.099, Vr = 0.198 mM/s, KmS = 3.0, KmP = 3.0 mM, Haldane 0.500, v(F6P=0) = 0.0248, v(F6P=0.5) = 0
+    RE: Vf = 0.1, Vr = 0.2 mM/s, KmS = 3.0, KmP = 3.0 mM, Haldane 0.500, v(F6P=0) = 0.025, v(F6P=0.5) = 0
+    exact v(F6P=0) = 0.0248 mM/s
+  slow binding: k-2 = 200 s^-1
+    SS: Vf = 0.00909, Vr = 0.0182 mM/s, KmS = 3.0, KmP = 3.0 mM, Haldane 0.500, v(F6P=0) = 0.00227, v(F6P=0.5) = 0
+    RE: Vf = 0.1, Vr = 0.2 mM/s, KmS = 3.0, KmP = 3.0 mM, Haldane 0.500, v(F6P=0) = 0.025, v(F6P=0.5) = 0
+    exact v(F6P=0) = 0.00227 mM/s
+
+==================== tab_atp_loops_standard ====================
+Table: K' = exp(-dG0'/RT), 25 C
+  hexokinase                   dG0' =  -16.7 kJ/mol   K' = 843
+  glucose-6-phosphatase        dG0' =  -13.8 kJ/mol   K' = 262
+  phosphofructokinase-1        dG0' =  -14.2 kJ/mol   K' = 307
+  fructose-1,6-bisphosphatase  dG0' =  -16.3 kJ/mol   K' = 717
+  ATP hydrolysis               dG0' =  -30.5 kJ/mol   K' = 2.2e+05
+  loop checks: K_HK K_G6Pase = 2.2e+05, K_PFK K_FBPase = 2.2e+05, K_ATP = 2.2e+05
+
+==================== tab_substrate_cycle ====================
+Table: substrate cycle
+  ln Gamma =  0.0  Vk/Vp = 0.5  [Y]/XT = 0.500  cycle flux = 0.00 mM/s
+  ln Gamma =  0.0  Vk/Vp = 0.9  [Y]/XT = 0.500  cycle flux = 0.00 mM/s
+  ln Gamma =  0.0  Vk/Vp = 1.0  [Y]/XT = 0.500  cycle flux = 0.00 mM/s
+  ln Gamma =  0.0  Vk/Vp = 1.1  [Y]/XT = 0.500  cycle flux = 0.00 mM/s
+  ln Gamma =  0.0  Vk/Vp = 2.0  [Y]/XT = 0.500  cycle flux = 0.00 mM/s
+  ln Gamma = 21.3  Vk/Vp = 0.5  [Y]/XT = 0.054  cycle flux = 0.47 mM/s
+  ln Gamma = 21.3  Vk/Vp = 0.9  [Y]/XT = 0.294  cycle flux = 0.84 mM/s
+  ln Gamma = 21.3  Vk/Vp = 1.0  [Y]/XT = 0.500  cycle flux = 0.90 mM/s
+  ln Gamma = 21.3  Vk/Vp = 1.1  [Y]/XT = 0.691  cycle flux = 0.93 mM/s
+  ln Gamma = 21.3  Vk/Vp = 2.0  [Y]/XT = 0.946  cycle flux = 0.95 mM/s
+
+==================== fig_substrate_cycle ====================
+wrote output/matlab/figures/fig_substrate_cycle.pdf
+
+==================== fig_pgi ====================
+wrote output/matlab/figures/fig_pgi.pdf
+
+==================== fig_atp_targets ====================
+fig_atp_targets: K_HK = 649, K_G6Pase = 211 M, K_ATP = 1.37e+05 M (37 C)
+wrote output/matlab/figures/fig_atp_targets.pdf
+
+==================== tab_ck ====================
+Creatine kinase (Morrison & James 1965), pH 8.0, 30 C
+  states 9, steps 13, independent loops 5; K5 = V1/V2 = 1.838
+Table S14, empty routes (product must be 1):
+  L1 [3 4 -2 -1]: product = 1.147
+  L2 [6 7 -9 -8]: product = 1.023
+  L3 [-7 11 -10 -1]: product = 0.726
+  L4 [3 12 -13 9]: product = 1.030
+  L3 over repeated determinations (Kia 0.14-0.17, Kip 15.6-19, KIp 8-16.5): 0.49-1.50
+  L4 over repeated determinations (Kiq 0.71-1.34, Kib 4.1-8.6, KIb 14-20.6, KIq 2.79-3.5): 0.33-2.41
+  L4 with one experiment each: Morrison-James Table 5 set 1.15, Morrison-James Table 8 set 1.17
+Table S14, catalytic routes (product x [H+] must be K_eq = 3.0e-10 M):
+  R1 [-7 -6 -5 -2 -1]: K_eq = 3.58e-10 M, ratio to measured = 1.19
+  R2 [-9 -8 -5 -2 -1]: K_eq = 3.66e-10 M, ratio to measured = 1.22
+  R3 [-7 -6 -5 -4 -3]: K_eq = 3.12e-10 M, ratio to measured = 1.04
+  R4 [-9 -8 -5 -4 -3]: K_eq = 3.2e-10 M, ratio to measured = 1.07
+  R1 uncertainty: +/- 1.5e-10 M
+Table S15, single-constant repairs of L3 = 0.726 (factor 1.376):
+  KIa: 0.12 -> 0.0872 (-0.5 SE); L1 = 1.15, L2 = 1.02, L3 = 1.00; routes/K_eq = 1.19, 1.22, 1.04, 1.07
+  KIp: 8 -> 11 (+3.0 SE); L1 = 1.15, L2 = 1.02, L3 = 1.00; routes/K_eq = 1.19, 1.22, 1.04, 1.07
+  Kip: 15.6 -> 11.3 (-0.9 SE); L1 = 1.15, L2 = 0.74, L3 = 1.00; routes/K_eq = 1.64, 1.22, 1.43, 1.07
+  Kia: 0.17 -> 0.234 (+3.2 SE); L1 = 1.58, L2 = 1.02, L3 = 1.00; routes/K_eq = 1.64, 1.68, 1.04, 1.07
+
+==================== fig_ck ====================
+fig_ck: L1 = 1.147, L2 = 1.023, L3 = 0.726, L4 = 1.030
+wrote output/matlab/figures/fig_ck.pdf
+
+######## RUN TIME ########
+script                    wall (s)   CPU (s)  status
+tab_rate_constants            0.00      0.00  ok
+tab_detailed_balance          0.00      0.00  ok
+fig_triangle                  3.57      5.95  ok
+tab_pgi_haldane               0.07      0.22  ok
+tab_erythrocyte_dG            0.00      0.02  ok
+tab_bibi                      0.01      0.05  ok
+fig_bibi                      4.42      6.76  ok
+haldane_aco2_data             0.07      0.23  ok
+aco2_mechanism                0.15      0.66  ok
+fig_aco2                      3.94     10.03  ok
+problems                      0.00      0.00  ok
+tab_loops_rank                0.03      0.13  ok
+loop_examples                 0.47      1.95  ok
+fig_king_altman               4.46      6.64  ok
+cycle_flux_check              0.05      0.10  ok
+tab_rapid_equilibrium         0.00      0.02  ok
+tab_atp_loops_standard        0.00      0.01  ok
+tab_substrate_cycle           0.02      0.05  ok
+fig_substrate_cycle           1.93      3.70  ok
+fig_pgi                       1.87      3.34  ok
+fig_atp_targets               1.69      2.24  ok
+tab_ck                        0.02      0.06  ok
+fig_ck                        6.54      7.18  ok
+total                        29.33     49.34
+wall-clock hours = 0.0081; core-hours (CPU time / 3600) = 0.0137; scripts with errors: 0
